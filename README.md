@@ -1,75 +1,100 @@
-# React + TypeScript + Vite
+# MyCommerce UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and TypeScript frontend for the MyCommerce e-commerce platform.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+MyCommerce UI is the frontend application of a multi-service e-commerce project. It communicates with an ASP.NET Core product API and a separate authentication service.
 
-## React Compiler
+The project demonstrates frontend development, API integration, JWT-based authentication, role-based navigation, product management, and automated testing.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Product listing, search, filtering, and sorting
+- Product detail pages
+- User registration and login
+- JWT-based authenticated requests
+- User profile page
+- Role-based Admin navigation
+- Admin product creation, updating, and deletion
+- Responsive interface
+- Automated unit, component, and browser tests
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Technology | Purpose |
+|---|---|
+| React | User interface |
+| TypeScript | Type-safe development |
+| Vite | Frontend tooling |
+| React Router | Client-side routing |
+| Vitest | Unit tests |
+| React Testing Library | Component tests |
+| Playwright | Browser tests |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Architecture
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The frontend communicates with two backend services:
 
+- **MyCommerce-API:** Product operations, running locally on port 5150.
+- **MyCommerce-AUTH:** Authentication and authorization, running locally on port 5160.
+
+The Vite development server runs on port 5173 and proxies API and authentication requests to their respective services.
+
+## Local Setup
+
+### Requirements
+
+- Node.js 24 or a compatible version
+- npm
+- Running MyCommerce-API and MyCommerce-AUTH services for full functionality
+
+### Installation
+
+```bash
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+Open:
+
+`http://localhost:5173`
+
+### Tests
+
+```bash
+npm run test
+npx playwright test
+npm run lint
+npm run build
+```
+
+## Authentication and Security
+
+The application uses an authentication context for managing the current session.
+
+JWT access tokens are kept in React memory rather than persistent browser storage.
+
+Admin-only UI routes are protected on the client side. Actual authorization must be enforced by the backend API.
+
+**Current limitation:** Sessions are not automatically restored after a page reload.
+
+## Notes
+
+- Product and authentication services must be configured separately.
+- Some automated frontend tests use mocked API responses.
+- The project includes a product management interface, not a completed checkout or payment system.
+
+## Related Projects
+
+- MyCommerce-API
+- MyCommerce-AUTH
+
+## Project Status
+
+Educational portfolio project demonstrating frontend and backend service integration, authentication, product CRUD operations, and automated testing.
